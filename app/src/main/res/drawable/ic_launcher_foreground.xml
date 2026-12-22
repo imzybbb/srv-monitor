@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- server chassis -->
+    <path
+        android:strokeColor="#FAFAFA"
+        android:strokeWidth="2"
+        android:pathData="M36,32 h36 a4,4 0 0 1 4,4 v36 a4,4 0 0 1 -4,4 h-36 a4,4 0 0 1 -4,-4 v-36 a4,4 0 0 1 4,-4 z" />
+    <!-- pulse line -->
+    <path
+        android:strokeColor="#FAFAFA"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M42,58 l6,-10 l6,18 l6,-14 l5,6 h9" />
+    <!-- single accent status dot -->
+    <path
+        android:fillColor="#5B7BFA"
+        android:pathData="M64,42 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+</vector>

@@ -1,0 +1,15 @@
+# Android / Gradle
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/app/libs/*.aar
+/captures
+.cxx
+
+# Build outputs
+*.apk
+dist/
