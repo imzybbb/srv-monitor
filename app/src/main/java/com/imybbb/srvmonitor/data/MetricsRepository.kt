@@ -94,10 +94,10 @@ class MetricsRepository(
                 txMb = netJson.optDoubleOrNull("tx_mb")
             ),
             services = ServiceStatus(
-                snowluma = servicesJson.optBooleanOrNull("snowluma"),
-                qinglixi = servicesJson.optBooleanOrNull("qinglixi"),
+                snowluma = servicesJson.optServiceOnlineOrNull("snowluma"),
+                qinglixi = servicesJson.optServiceOnlineOrNull("qinglixi"),
                 wsClients = servicesJson.optIntOrNull("ws_clients"),
-                pcWorker = servicesJson.optBooleanOrNull("pc_worker")
+                pcWorker = servicesJson.optServiceOnlineOrNull("pc_worker")
             )
         )
 
@@ -152,6 +152,21 @@ private fun JSONObject?.optBooleanOrNull(key: String): Boolean? {
         is String -> when {
             raw.equals("true", ignoreCase = true) || raw == "1" -> true
             raw.equals("false", ignoreCase = true) || raw == "0" -> false
+            else -> null
+        }
+        else -> null
+    }
+}
+
+private fun JSONObject?.optServiceOnlineOrNull(key: String): Boolean? {
+    if (this == null || !has(key) || isNull(key)) return null
+    val raw = opt(key) ?: return null
+    return when (raw) {
+        is Boolean -> raw
+        is Number -> raw.toDouble().let { !it.isNaN() && it != 0.0 }
+        is String -> when (raw.trim().lowercase()) {
+            "running", "active", "online", "ok", "up", "healthy", "true", "1", "started", "listening" -> true
+            "stopped", "inactive", "offline", "failed", "down", "dead", "false", "0", "error", "disabled" -> false
             else -> null
         }
         else -> null
